@@ -1,91 +1,16 @@
-const mongoose = require("mongoose");
+const { Schema, model } = require('mongoose');
 
-const productSchema = new mongoose.Schema(
-    {
-        name: {
-            type: String,
-            required: true,
-            trim: true
-        },
+const count = { type: Number, min: 0, required: true, validate: Number.isSafeInteger };
+const price = { type: Number, min: 0, required: true };
+const schema = new Schema({
+  name: { type: String, required: true, trim: true },
+  sku: { type: String, required: true, unique: true, uppercase: true, trim: true },
+  category: { type: String, required: true, enum: ['Electronics', 'Accessories', 'Stationery', 'Furniture', 'Other'] },
+  costPrice: price,
+  sellingPrice: price,
+  quantity: { ...count, default: 0 },
+  minStockLevel: count,
+  isActive: { type: Boolean, default: true }
+}, { timestamps: true });
 
-        sku: {
-            type: String,
-            required: true,
-            unique: true,
-            uppercase: true,
-            trim: true
-        },
-
-        category: {
-            type: String,
-            required: true,
-            trim: true
-        },
-
-        costPrice: {
-            type: Number,
-            required: true,
-            min: 0
-        },
-
-        sellingPrice: {
-            type: Number,
-            required: true,
-            min: 0
-        },
-
-        quantity: {
-            type: Number,
-            default: 0,
-            min: 0,
-            validate: {
-                validator: Number.isInteger,
-                message: "Quantity must be a whole number"
-            }
-        },
-
-        minStockLevel: {
-            type: Number,
-            required: true,
-            min: 0,
-            validate: {
-                validator: Number.isInteger,
-                message: "Minimum stock must be a whole number"
-            }
-        },
-
-        isActive: {
-            type: Boolean,
-            default: true
-        }
-    },
-    {
-        timestamps: true,
-        collection: "products",
-        toJSON: { virtuals: true },
-        toObject: { virtuals: true }
-    }
-);
-
-// Calculate stock status dynamically
-productSchema.virtual("stockStatus").get(function () {
-
-    if (this.quantity === 0) {
-        return "OUT_OF_STOCK";
-    }
-
-    if (this.quantity <= this.minStockLevel) {
-        return "LOW_STOCK";
-    }
-
-    return "IN_STOCK";
-});
-
-// Calculate inventory value
-productSchema.virtual("inventoryValue").get(function () {
-    return this.quantity * this.costPrice;
-});
-
-productSchema.index({ category: 1 });
-
-module.exports = mongoose.model("Product", productSchema);
+module.exports = model('Product', schema, 'products');

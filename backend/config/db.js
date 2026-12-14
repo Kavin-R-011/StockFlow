@@ -1,23 +1,6 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
-const connectDB = async () => {
-    try {
-        const conn = await mongoose.connect(
-            process.env.MONGO_URI
-        );
-
-        console.log("MongoDB Connected Successfully");
-        console.log(`Host: ${conn.connection.host}`);
-        console.log(`Database: ${conn.connection.name}`);
-
-    } catch (error) {
-        console.error(
-            "Database connection failed:",
-            error.message
-        );
-
-        process.exit(1);
-    }
+module.exports = async () => {
+  if (!process.env.MONGO_URI) throw new Error('MONGO_URI is not set');
+  await mongoose.connect(process.env.MONGO_URI, { dbName: 'stockflow', autoIndex: false });
 };
-
-module.exports = connectDB;
