@@ -4,12 +4,6 @@ StockFlow is a full-stack inventory management application built using the MERN 
 
 The application implements secure authentication, role-based access control, real-time inventory updates through API requests and inventory monitoring.
 
-## Live Demonstration
-
-- **Live Application:** [Add deployed frontend URL]
-- **Backend API:** [Add deployed backend URL]
-- **GitHub Repository:** [Add public repository URL]
-
 ## Features
 
 ### Dashboard
