@@ -37,25 +37,6 @@ StockFlow is a MERN inventory management application for small businesses, combi
 | 👥 User management | Staff creation, editing and account activation |
 | 🔐 Authentication | JWT, bcrypt and role-based access control |
 
-## 🖥️ Application Preview
-
-<!-- Capture actual application screenshots and save them in screenshots/ before publishing. -->
-
-| Dashboard | Products |
-| :---: | :---: |
-| ![Dashboard](screenshots/dashboard.png) | ![Products](screenshots/products.png) |
-| **Stock Management** | **Transactions** |
-| ![Stock Management](screenshots/stock-management.png) | ![Transactions](screenshots/transactions.png) |
-| **Stock Alerts** | **User Management** |
-| ![Stock Alerts](screenshots/stock-alerts.png) | ![User Management](screenshots/user-management.png) |
-
-<details>
-<summary>View login screen</summary>
-
-![Login](screenshots/login.png)
-
-</details>
-
 ## 🛠️ Tech Stack
 
 <div align="center">
