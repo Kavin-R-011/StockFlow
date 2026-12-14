@@ -4,13 +4,19 @@ import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 import AppLayout from './layouts/AppLayout';
+
+import { lazy, Suspense } from "react";
+
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Products = lazy(() => import("./pages/Products"));
+const Stock = lazy(() => import("./pages/Stock"));
+const Transactions = lazy(() => import("./pages/Transactions"));
+const Alerts = lazy(() => import("./pages/Alerts"));
+const Users = lazy(() => import("./pages/Users"));
+
+
 import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import Transactions from './pages/Transactions';
-import Products from './pages/Products';
-import Stock from './pages/Stock';
-import Alerts from './pages/Alerts';
-import Users from './pages/Users';
+
 import './index.css';
 
 createRoot(document.getElementById('root')).render(
