@@ -35,6 +35,30 @@ StockFlow is a full-stack MERN inventory management application for small busine
 | Create, edit and archive products | ✓ | — |
 | Manage staff | ✓ | — |
 
+## 🔑 Demo Login Credentials
+
+Explore StockFlow without creating an account.
+
+🌐 **Live Application:** [Launch StockFlow](https://stock-flow-rouge.vercel.app)
+
+| Credential | Staff Demo |
+|:---|:---|
+| 📧 Email | `admin@stockflow.com` |
+| 🔒 Password | `StockAdmin@2026` |
+| 👤 Role | Admin |
+
+| 📧 Email | `arun@stockflow.com` |
+| 🔒 Password | `StockStaff@2026` |
+| 👤 Role | Staff |
+
+[![Login to StockFlow](https://img.shields.io/badge/Login_to_StockFlow-059669?style=for-the-badge&logo=vercel&logoColor=white)](https://stock-flow-rouge.vercel.app)
+
+> **Note:** This account is intended for demonstration and evaluation purposes only. Please avoid modifying unnecessary records.
+
+<!-- Replace the placeholder with an actual demo password.
+Use an isolated demo database because staff can modify stock.
+Never publish production admin credentials. -->
+
 ## Technology stack
 
 <div align="center">
